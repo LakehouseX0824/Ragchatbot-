@@ -37,7 +37,7 @@ html, body, [class*="css"] {
 
 /* Hero header */
 .hero {
-    background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 50%, #ec4899 100%);
+    background: linear-gradient(#0ea5e9 0%, #06b6d4 50%, #14b8a6 100%);
     border-radius: 20px;
     padding: 28px 32px;
     color: white;
@@ -105,8 +105,8 @@ html, body, [class*="css"] {
     transition: all 0.15s ease;
 }
 .stButton > button:hover {
-    border-color: #8b5cf6;
-    color: #8b5cf6;
+    border-color: #10b981;
+    color: #10b981;
     transform: translateY(-1px);
 }
 
@@ -123,7 +123,7 @@ html, body, [class*="css"] {
     padding: 12px 14px;
     margin-bottom: 10px;
     background: rgba(128, 128, 128, 0.06);
-    border-left: 3px solid #8b5cf6;
+    border-left: 3px solid #10b981;
 }
 .source-card .source-title {
     display: flex;
@@ -138,7 +138,7 @@ html, body, [class*="css"] {
     padding: 2px 8px;
     border-radius: 999px;
     background: rgba(139, 92, 246, 0.15);
-    color: #8b5cf6;
+    color: #10b981;
     font-weight: 600;
 }
 .source-card .source-meta {
