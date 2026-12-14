@@ -1,0 +1,19 @@
+resources:
+  jobs:
+    New_Job_2026_12_14_21_26_00:
+      name: rag_chatbot_pipeline
+      tasks:
+        - task_key: ingest_Chunk
+          notebook_task:
+            notebook_path: ../src/ingest_chunk.ipynb
+            source: WORKSPACE
+        - task_key: Vectorsearch_Creating_index_table
+          depends_on:
+            - task_key: ingest_Chunk
+          notebook_task:
+            notebook_path: ../src/VS_Index.ipynb
+            source: WORKSPACE
+      queue:
+        enabled: true
+      performance_target: PERFORMANCE_OPTIMIZED
+      parent_path: /Workspace/Users/naga98086@gmail.com

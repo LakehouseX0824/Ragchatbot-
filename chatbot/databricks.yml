@@ -1,0 +1,35 @@
+# Declarative Automation Bundle configuration, more info here: https://docs.databricks.com/en/dev-tools/bundles/settings.html
+bundle:
+  name: "chatbot"
+
+include:
+  - resources/*.yml
+  - resources/*/*.yml
+
+variables:
+  app_name:
+    description: Name of the Databricks App
+    default: acme-docs-assistant-${workspace.current_user.domain_friendly_name}
+  chat_model:
+    description: Serving endpoint for the chat model
+    default: databricks-meta-llama-3-3-70b-instruct
+
+targets:
+  # The 'dev' target, for development purposes. This target is the default.
+  dev:
+    mode: development
+    default: true
+    workspace:
+      host: https://dbc-4a7ee7a5-62f3.cloud.databricks.com
+
+  # The 'prod' target, used for production deployment.
+  prod:
+    mode: production
+    workspace:
+      host: https://dbc-4a7ee7a5-62f3.cloud.databricks.com
+      # We always use /Users/naga98086@gmail.com for all resources to make sure we only have a single copy.
+      root_path: /Users/naga98086@gmail.com/.bundle/${bundle.name}/${bundle.target}
+    run_as:
+      # This runs as naga98086@gmail.com in production. We could also use a service principal here,
+      # see https://docs.databricks.com/dev-tools/bundles/permissions.html.
+      user_name: naga98086@gmail.com
